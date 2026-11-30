@@ -16,21 +16,14 @@ languages that talk to each other over gRPC.
 
 ![My Image](diagram.png)
 
-## Key Skills and Insights Acquired
+## What is in this repository
 
-By working on the "KubeShop-Microservices" project, I gained the following skills and knowledge::
+This repository deploys the demo application on Kubernetes with Helm and Helmfile. The application code and container images come from Google Cloud's open-source [Online Boutique (microservices-demo)](https://github.com/GoogleCloudPlatform/microservices-demo); only the Kubernetes packaging here is custom.
 
-- **Kubernetes and Cloud-Native Technologies:** Learn the fundamentals of Kubernetes, including pod management, deployments, services, and understanding how to orchestrate containers in a cloud-native ecosystem.
-
-- **Microservices Architecture:** Understand how to architect, deploy, and manage a suite of microservices, learn about inter-service communication, and how to maintain a scalable system.
-
-- **Service Management:** Learning to expose applications using Kubernetes services and understanding service discovery.
-
-- **Load Balancing:** Implementing load balancing for distributed applications to ensure efficient resource utilization and high availability.
-
-- **Security in Kubernetes:** Acquire knowledge about securing containerized applications, implementing network policies, and managing access control.
-
-- **Problem-Solving Skills:** Tackle real-world issues that arise in complex, distributed systems, enhancing your debugging and problem-solving abilities.
+- `charts/microservices/`: one generic Helm chart reused by every service (name, image, replicas, ports, environment variables and service type come from a values file).
+- `charts/redis/`: a small Helm chart for the Redis instance used by the cart service.
+- `values/`: one values file per service (ad, cart, checkout, currency, email, frontend, payment, product catalog, recommendation, shipping).
+- `helmfile.yaml`: declares every release, so the whole shop is deployed with a single command.
 
 # Getting Started
 
@@ -49,8 +42,8 @@ Initialize your local Kubernetes cluster:
 minikube start
 ```
 
-### Start Minikube
-Clone the Repository:
+### Clone the repository
+Clone the repository:
 ```bash
 git clone git@github.com:oussamalakhdar/KubeShop-Microservices.git
 cd KubeShop-Microservices
